@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f8f9f5"/>
+  <circle cx="1030" cy="430" r="260" fill="#e9eee3"/>
+  <circle cx="1030" cy="430" r="200" fill="none" stroke="#cbd8c5"/>
+  <circle cx="1030" cy="430" r="140" fill="none" stroke="#cbd8c5"/>
+  <g transform="translate(75 65)"><rect width="52" height="52" rx="13" fill="#222326"/><path d="M12 17h10c5 0 8 3 8 7s-3 7-8 7H12" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/><path d="M12 25h16c5 0 8 3 8 7s-3 7-8 7H12" fill="none" stroke="#63c49d" stroke-width="3" stroke-linecap="round"/></g>
+  <text x="145" y="100" font-family="Arial,sans-serif" font-size="30" fill="#252a29">omnistream AI</text>
+  <text x="80" y="230" font-family="Arial,sans-serif" font-size="16" letter-spacing="3" fill="#687469">YOUR EVERYDAY AI WORKSPACE</text>
+  <text x="75" y="326" font-family="Arial,sans-serif" font-size="72" font-weight="600" letter-spacing="-3" fill="#252a29">A little less busy.</text>
+  <text x="75" y="412" font-family="Arial,sans-serif" font-size="72" font-weight="600" letter-spacing="-3" fill="#588168">A lot more done.</text>
+  <text x="80" y="477" font-family="Arial,sans-serif" font-size="20" fill="#6f7571">Conversations. Agents. Connected apps. Recurring work.</text>
+  <text x="80" y="565" font-family="Arial,sans-serif" font-size="18" fill="#346b54">app.omnistreamai.com ↗</text>
+</svg>

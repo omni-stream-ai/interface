@@ -1,8 +1,12 @@
 # omnistreamai.com
 
-Official marketing site for `omnistreamai.com`, built for the `omni-code` project.
+Official marketing site for `omnistreamai.com`, featuring OmniStream and Omni Code.
 
-This repository contains the public website for Omni Code, a cross-platform client for desktop coding agent sessions. The site is built with Astro and SolidJS, uses `bun` as the package manager, and is optimized as a static marketing site with topic-specific SEO landing pages.
+OmniStream is an AI workspace for conversations, specialized agents, connected apps, and recurring tasks. Omni Code is a cross-platform client for desktop coding agent sessions. The site is built with Astro and SolidJS and generates static pages in English and Chinese.
+
+The homepage defaults to OmniStream and opens `https://app.omnistreamai.com` from its primary buttons. The product selector switches to Omni Code, including its app, downloads, and feature pages. Selection is shareable through `#omni-stream` / `#omni-code`, supports browser history, and is preserved when switching languages. Without JavaScript, both sections remain available.
+
+OmniStream content follows the product repository README. The workspace illustration is a labeled example, not a live application. Web use requires a configured Core; recurring work requires Core to remain running.
 
 ## Project goals
 
@@ -35,6 +39,8 @@ Start the dev server:
 ```bash
 bun run dev
 ```
+
+If Bun is unavailable and dependencies already exist, use `npm run dev -- --host 0.0.0.0`. Open `http://localhost:4321` or `http://localhost:4321/zh`.
 
 Preview the production build locally:
 
@@ -92,10 +98,13 @@ src/
 Current indexable pages:
 
 - `/`
-- `/voice`
-- `/ai-approval`
-- `/bridge`
-- `/download`
+- `/zh`
+- `/products/omni-code/web`
+- `/products/omni-code/voice`
+- `/products/omni-code/ai-approval`
+- `/products/omni-code/bridge`
+- `/products/omni-code/download`
+- Chinese equivalents under `/zh/products/omni-code/`
 
 These topic pages exist to give the site better search coverage than a single landing page can provide.
 
@@ -103,7 +112,9 @@ These topic pages exist to give the site better search coverage than a single la
 
 Main homepage content lives in:
 
-- [src/content/site.ts](src/content/site.ts)
+- [src/content/home.ts](src/content/home.ts) — bilingual homepage content and product URLs
+- [src/components/ProductHome.astro](src/components/ProductHome.astro) — shared homepage and product selection
+- [src/styles/home.css](src/styles/home.css) — responsive styles scoped to the homepage
 
 SEO topic page content lives in:
 
@@ -113,7 +124,10 @@ If you need to update product positioning, features, FAQ, workflow steps, or top
 
 ## Brand assets
 
-The site currently reuses Omni Code app branding:
+The homepage uses the original OmniStream app mark. Omni Code retains its own product branding:
+
+- [public/omnistream-mark.svg](public/omnistream-mark.svg)
+- [public/og-home.svg](public/og-home.svg) — homepage social preview
 
 - [public/omni-code-logo.svg](public/omni-code-logo.svg)
 - [public/favicon.svg](public/favicon.svg)
@@ -189,6 +203,8 @@ dist/
 
 Primary product repositories:
 
+- OmniStream: `https://github.com/omni-stream-ai/omni-stream`
+- OmniStream app: `https://app.omnistreamai.com`
 - Client: `https://github.com/omni-stream-ai/omni-code`
 - Bridge: `https://github.com/omni-stream-ai/omni-code-bridge`
 
@@ -199,7 +215,7 @@ The website content should stay aligned with those repositories, especially when
 When updating the site:
 
 - Prefer short, high-signal headings; large marketing headings should usually stay within 2-3 lines
-- Keep feature claims tied to real product behavior in `omni-code`
+- Keep feature claims tied to real product behavior in `omni-stream` and `omni-code`
 - Preserve the mobile-first adjustments in [src/styles/global.css](src/styles/global.css)
 - If you add a new SEO page, also update [src/pages/sitemap.xml.ts](src/pages/sitemap.xml.ts) and homepage internal links
 

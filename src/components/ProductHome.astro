@@ -1,0 +1,158 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './HomeIcon.astro';
+import { homeContent, productLinks } from '../content/home';
+import { localizeHref, type Locale } from '../i18n';
+import '../styles/home.css';
+type Props = { locale: Locale };
+const { locale } = Astro.props;
+const t = homeContent[locale];
+const l = (href: string) => localizeHref(href, locale);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'Organization', '@id': 'https://omnistreamai.com/#organization', name: 'Omni Stream AI', url: 'https://omnistreamai.com', sameAs: [productLinks.source, 'https://github.com/omni-stream-ai/omni-code'] },
+    { '@type': 'WebSite', name: 'Omni Stream AI', url: 'https://omnistreamai.com', publisher: { '@id': 'https://omnistreamai.com/#organization' } },
+    { '@type': 'SoftwareApplication', name: 'OmniStream', applicationCategory: 'ProductivityApplication', operatingSystem: 'Web, macOS, Windows, Linux', url: productLinks.stream, description: t.description, featureList: ['AI conversations', 'Specialized agents', 'Connected apps', 'Recurring tasks'], publisher: { '@id': 'https://omnistreamai.com/#organization' } },
+    { '@type': 'SoftwareApplication', name: 'Omni Code', applicationCategory: 'DeveloperApplication', operatingSystem: 'Web, Android, macOS, Windows, Linux', url: productLinks.code, description: t.codeLead, publisher: { '@id': 'https://omnistreamai.com/#organization' } },
+  ],
+};
+---
+<BaseLayout title={t.title} description={t.description} jsonLd={jsonLd} themeColor="#f8f9f5" ogImage="/og-home.svg" ogImageAlt="OmniStream — Your everyday AI workspace" favicon="/omnistream-mark.svg">
+  <div class="home" data-product="omni-stream">
+    <a class="home-skip" href="#main-content">{t.skip}</a>
+    <header class="home-header home-container">
+      <a class="home-brand" href={l('/')} aria-label="Omni Stream AI">
+        <img src="/omnistream-mark.svg" width="36" height="36" alt="" />
+        <span>omni<span class="brand-light">stream</span><small>AI</small></span>
+      </a>
+      <nav class="home-nav" aria-label={t.products}>
+        <a href="#products">{t.products}</a>
+        <a data-features-link href="#stream-features">{t.features}</a>
+        <a href={productLinks.source} data-source-link target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <div class="home-header-actions">
+        <a class="home-language" data-language-link href={locale === 'zh' ? '/' : '/zh'} aria-label={locale === 'zh' ? 'Switch to English' : '切换到中文'}>{locale === 'zh' ? 'EN' : '中文'}</a>
+        <a class="home-button home-button-small" data-product-cta data-stream-label={t.open} data-code-label={t.codeOpen} href={productLinks.stream} target="_blank" rel="noreferrer"><span>{t.open}</span><Icon name="arrow" size={16} /></a>
+      </div>
+    </header>
+    <noscript><style>.home .product-panel[hidden] { display: block !important; }</style></noscript>
+    <main id="main-content">
+      <div class="product-switcher" aria-label={t.switcher}>
+        <a href="#omni-stream" data-select-product="omni-stream" aria-current="true"><img src="/omnistream-mark.svg" width="22" height="22" alt="" />OmniStream<span class="product-dot" aria-hidden="true"></span></a>
+        <a href="#omni-code" data-select-product="omni-code"><img src="/omni-code-logo.svg" width="22" height="22" alt="" />Omni Code</a>
+      </div>
+      <div id="omni-stream" class="product-panel" data-product-panel="omni-stream">
+        <section class="home-hero home-container" aria-labelledby="stream-title">
+          <p class="home-eyebrow"><span class="status-dot"></span>{t.featured}</p>
+          <h1 id="stream-title">{t.headline[0]}<br /><span>{t.headline[1]}</span></h1>
+          <p class="home-lead">{t.lead}</p>
+          <div class="home-actions">
+            <a class="home-button" href={productLinks.stream} target="_blank" rel="noreferrer">{t.open}<Icon name="arrow" size={18} /></a>
+            <a class="home-button home-button-outline" href="#stream-features">{t.secondary}<span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="home-note">{t.note}</p>
+        </section>
+        <section class="workspace-stage home-container" aria-label={t.preview}>
+          <div class="stage-orbit" aria-hidden="true"></div>
+          <div class="workspace-window">
+            <div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>OmniStream</span><span class="preview-label">{t.previewLabel}</span></div>
+            <div class="workspace-body">
+              <aside class="workspace-sidebar" aria-hidden="true">
+                <div class="workspace-name"><img src="/omnistream-mark.svg" width="25" height="25" alt="" />{t.workspace}<span>⌄</span></div>
+                <div class="sidebar-item selected"><Icon name="chat" size={17} />{t.chat}<span>+</span></div>
+                <div class="sidebar-item"><Icon name="agents" size={17} />{t.agents}</div>
+                <div class="sidebar-item"><Icon name="clock" size={17} />{t.tasks}</div>
+                <div class="sidebar-item"><Icon name="inbox" size={17} />{t.inbox}<b>2</b></div>
+                <div class="sidebar-caption">{t.today}</div><div class="sidebar-conversation">{t.taskTitle}</div>
+                <div class="sidebar-bottom"><span class="avatar">Y</span><span>{t.workspace}</span><span>⌘ K</span></div>
+              </aside>
+              <div class="workspace-main">
+                <div class="workspace-context"><span><span class="status-dot"></span>{t.agentName}</span><span>•••</span></div>
+                <div class="conversation-demo">
+                  <h2>{t.greeting}</h2><p class="conversation-subtitle">{t.greetingSub}</p>
+                  <div class="user-message">{t.prompt}</div>
+                  <div class="agent-message"><img src="/omnistream-mark.svg" width="29" height="29" alt="OmniStream" /><div><strong>{t.assistant}</strong><ul>{t.steps.map((step) => <li><Icon name="check" size={14} />{step}</li>)}</ul><span class="connected-badge"><span class="status-dot"></span>{t.connected}</span></div></div>
+                  <div class="composer-demo"><span>{t.compose}</span><div><Icon name="plus" size={17} /><span>@ Agent</span><span class="composer-send" aria-hidden="true">↑</span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="schedule-float"><span class="float-icon"><Icon name="clock" size={20} /></span><div><strong>{t.taskTitle}</strong><small>{t.taskSchedule}</small></div><span class="schedule-status"><span class="status-dot"></span>{t.taskStatus}</span></div>
+          <div class="stage-caption"><span>01 — OMNISTREAM</span><span>{t.preview}</span><span aria-hidden="true">↗</span></div>
+        </section>
+        <section class="apps-strip home-container" aria-label={t.appsLabel}>
+          <p>{t.appsLabel}</p><div class="app-names"><span><b class="app-github">⌘</b>GitHub</span><span><b class="app-slack">#</b>Slack</span><span><b class="app-notion">N</b>Notion</span><span><b class="app-figma">◈</b>Figma</span><span><b class="app-chrome">◎</b>Chrome DevTools</span></div>
+        </section>
+        <section id="stream-features" class="home-section home-container">
+          <div class="home-section-heading"><div><p class="home-eyebrow">{t.introLabel}</p><h2>{t.introTitle}</h2></div><p>{t.introBody}</p></div>
+          <div class="home-feature-grid">{t.cards.map((card) => <article class="home-feature-card"><span class="feature-icon"><Icon name={card.icon} size={25} /></span><p class="card-label">{card.label}</p><h3>{card.title}</h3><p>{card.body}</p><div class="feature-tags">{card.tags.map(tag => <span>{tag}</span>)}</div></article>)}</div>
+        </section>
+        <section id="workflow" class="home-workflow home-container">
+          <div class="workflow-intro"><p class="home-eyebrow">{t.workflowLabel}</p><h2>{t.workflowTitle}</h2><div class="inbox-demo"><span class="float-icon"><Icon name="inbox" /></span><div><strong>{t.inboxTitle}</strong><p>{t.inboxText}</p></div><span class="inbox-count">2</span></div></div>
+          <ol class="home-steps">{t.workflowSteps.map((step, i) => <li><span>0{i + 1}</span><div><h3>{step.title}</h3><p>{step.body}</p></div></li>)}</ol>
+        </section>
+      </div>
+      <div id="omni-code" class="product-panel" data-product-panel="omni-code" hidden>
+        <section class="home-hero home-container" aria-labelledby="code-title">
+          <p class="home-eyebrow"><span class="status-dot"></span>{t.codeEyebrow}</p>
+          <h1 id="code-title">{t.codeHeadline[0]}<br /><span>{t.codeHeadline[1]}</span></h1>
+          <p class="home-lead">{t.codeLead}</p>
+          <div class="home-actions"><a class="home-button" href={productLinks.code} target="_blank" rel="noreferrer">{t.codeOpen}<Icon name="arrow" size={18} /></a><a class="home-button home-button-outline" href={l('/products/omni-code/download')}>{t.codeDownload}<span aria-hidden="true">↓</span></a></div>
+          <p class="home-note">{t.codeNote}</p>
+        </section>
+        <section class="code-stage home-container" aria-label={t.codePreview}>
+          <div class="code-terminal"><div class="window-bar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>{t.codeSession}</span><span>Omni Code</span></div><div class="terminal-content"><p><span class="terminal-prompt">~/workspace</span> <span class="status-dot"></span></p><div class="terminal-request">› {t.codeRequest}</div><p class="terminal-reply">{t.codeReply}</p><div class="terminal-lines" aria-hidden="true"><span>+ &lt;SearchInput /&gt;</span><span>+ @media (max-width: 640px) {</span><span>+ &nbsp; grid-template-columns: 1fr;</span><span>+ }</span></div><div class="terminal-footer"><span>HTTP + SSE</span><span>Omni Code Bridge</span></div></div></div>
+          <div class="code-approval"><img src="/omni-code-logo.svg" width="45" height="45" alt="" /><p class="card-label">OMNI CODE</p><h2>{t.codeApproval}</h2><p>{t.codeApprovalBody}</p><div class="code-wave" aria-hidden="true">{[12, 24, 36, 20, 42, 30, 16, 34, 46, 24, 14, 28, 18].map(height => <i style={'height:' + height + 'px'} />)}</div><a href={l('/products/omni-code/ai-approval')}>{t.codeReview}<Icon name="arrow" size={17} /></a></div>
+        </section>
+        <section id="code-features" class="home-section home-container"><div class="home-section-heading"><div><p class="home-eyebrow">OMNI CODE</p><h2>{t.codeFeatureTitle}</h2></div></div><div class="home-feature-grid">{t.codeCards.map(card => <article class="home-feature-card"><span class="feature-icon"><Icon name={card.icon} size={25} /></span><p class="card-label">{card.label}</p><h3>{card.title}</h3><p>{card.body}</p><a class="feature-link" href={l(card.href)}>{card.link}<Icon name="arrow" size={17} /></a></article>)}</div></section>
+      </div>
+      <section id="products" class="home-products home-container"><p class="home-eyebrow">OMNI STREAM AI</p><h2>{t.allProducts}</h2><div class="product-cards"><a href="#omni-stream" data-select-product="omni-stream"><img src="/omnistream-mark.svg" width="44" height="44" alt="" /><div><h3>OmniStream</h3><p>{t.streamSummary}</p></div><Icon name="arrow" /></a><a href="#omni-code" data-select-product="omni-code"><img src="/omni-code-logo.svg" width="44" height="44" alt="" /><div><h3>Omni Code</h3><p>{t.codeSummary}</p></div><Icon name="arrow" /></a></div></section>
+      <section class="home-closing home-container"><div class="closing-emblem" aria-hidden="true"><img src="/omnistream-mark.svg" width="52" height="52" alt="" /></div><h2>{t.ctaTitle}</h2><p>{t.ctaBody}</p><a class="home-button" data-product-cta data-stream-label={t.open} data-code-label={t.codeOpen} href={productLinks.stream} target="_blank" rel="noreferrer"><span>{t.open}</span><Icon name="arrow" size={18} /></a></section>
+    </main>
+    <footer class="home-footer home-container"><div><a class="home-brand" href={l('/')}><img src="/omnistream-mark.svg" width="29" height="29" alt="" /><span>omni<span class="brand-light">stream</span><small>AI</small></span></a><p>{t.footer}</p></div><div class="home-footer-links"><a href={productLinks.stream} target="_blank" rel="noreferrer">OmniStream ↗</a><a href={productLinks.code} target="_blank" rel="noreferrer">Omni Code ↗</a><a href={productLinks.source} target="_blank" rel="noreferrer">GitHub ↗</a></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Omni Stream AI</span><span>{t.rights}</span></div></footer>
+  </div>
+</BaseLayout>
+<script>
+  import { productLinks } from '../content/home';
+  const home = document.querySelector<HTMLElement>('.home');
+  if (home) {
+    const panels = home.querySelectorAll<HTMLElement>('[data-product-panel]');
+    const selectors = home.querySelectorAll<HTMLAnchorElement>('[data-select-product]');
+    const switchProduct = (product: string) => {
+      const code = product === 'omni-code';
+      home.dataset.product = product;
+      panels.forEach(panel => { panel.hidden = panel.dataset.productPanel !== product; });
+      selectors.forEach(link => {
+        if (link.dataset.selectProduct === product) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      home.querySelectorAll<HTMLAnchorElement>('[data-product-cta]').forEach(link => {
+        link.href = code ? productLinks.code : productLinks.stream;
+        const label = link.querySelector('span');
+        if (label) label.textContent = (code ? link.dataset.codeLabel : link.dataset.streamLabel) ?? '';
+      });
+      const features = home.querySelector<HTMLAnchorElement>('[data-features-link]');
+      if (features) features.href = code ? '#code-features' : '#stream-features';
+      const source = home.querySelector<HTMLAnchorElement>('[data-source-link]');
+      if (source) source.href = code ? 'https://github.com/omni-stream-ai/omni-code' : productLinks.source;
+      const language = home.querySelector<HTMLAnchorElement>('[data-language-link]');
+      if (language) language.hash = code ? 'omni-code' : '';
+    };
+    const syncHash = () => {
+      if (['#omni-code', '#code-features'].includes(location.hash)) switchProduct('omni-code');
+      else if (['', '#omni-stream', '#stream-features', '#workflow', '#product'].includes(location.hash)) switchProduct('omni-stream');
+    };
+    selectors.forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      const product = link.dataset.selectProduct!;
+      switchProduct(product);
+      if (location.hash !== '#' + product) history.pushState(null, '', '#' + product);
+      home.querySelector('.product-switcher')?.scrollIntoView({ block: 'start' });
+    }));
+    switchProduct('omni-stream');
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+  }
+</script>

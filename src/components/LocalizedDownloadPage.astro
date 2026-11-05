@@ -67,11 +67,8 @@ const platformLabels = {
         </a>
 
         <nav class="topnav" aria-label="Primary">
-          <a class="is-active" href={l("/")}>{t.topic.omniCode}</a>
-          <span class="topnav-future" aria-label="More products planned">
-            {t.nav.moreProducts}
-            <span class="topnav-badge">{t.nav.future}</span>
-          </span>
+          <a class="is-active" href={l("/") + "#omni-code"}>{t.topic.omniCode}</a>
+          <a href={l("/") + "#omni-stream"}>OmniStream</a>
         </nav>
       </header>
 

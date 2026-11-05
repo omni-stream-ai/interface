@@ -7,6 +7,8 @@ type Props = {
   jsonLd?: Record<string, unknown>;
   ogImageAlt?: string;
   themeColor?: string;
+  ogImage?: string;
+  favicon?: string;
 };
 
 const {
@@ -14,22 +16,21 @@ const {
   description,
   jsonLd,
   ogImageAlt = "Omni Code by Omni Stream AI",
-  themeColor = "#f3efe7"
+  themeColor = "#f3efe7",
+  ogImage: ogImagePath = "/og-cover.svg",
+  favicon = "/favicon.svg"
 } = Astro.props;
 
 const locale = Astro.locals.locale ?? "en";
 const lang = locale === "zh" ? "zh-CN" : "en";
 const ogLocale = locale === "zh" ? "zh_CN" : "en_US";
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL("/og-cover.svg", Astro.site);
+const ogImage = new URL(ogImagePath, Astro.site);
 
 const pathname = Astro.url.pathname;
 const basePath = pathname.replace(/^\/zh/, "") || "/";
 const alternateEn = new URL(basePath, Astro.site);
 const alternateZh = new URL(`/zh${basePath === "/" ? "" : basePath}`, Astro.site);
-
-const switchLabel = locale === "zh" ? "EN" : "中文";
-const switchHref = locale === "zh" ? alternateEn.pathname : alternateZh.pathname;
 
 const defaultJsonLd = {
   "@context": "https://schema.org",
@@ -56,7 +57,7 @@ const defaultJsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={favicon} type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.png" type="image/png" />
 
     <link rel="alternate" hreflang="en" href={alternateEn} />

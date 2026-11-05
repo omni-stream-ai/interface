@@ -48,11 +48,8 @@ const softwareJsonLd = {
         </a>
 
         <nav class="topnav" aria-label="Primary">
-          <a class="is-active" href={l("/")}>{t.topic.omniCode}</a>
-          <span class="topnav-future" aria-label="More products planned">
-            {t.nav.moreProducts}
-            <span class="topnav-badge">{t.nav.future}</span>
-          </span>
+          <a class="is-active" href={l("/") + "#omni-code"}>{t.topic.omniCode}</a>
+          <a href={l("/") + "#omni-stream"}>OmniStream</a>
           {locale === "zh"
             ? <a class="lang-switch" href={Astro.url.pathname.replace(/^\/zh/, "") || "/"} aria-label="Switch to English">EN</a>
             : <a class="lang-switch" href={`/zh${Astro.url.pathname}`} aria-label="切换到中文">中文</a>
@@ -70,7 +67,7 @@ const softwareJsonLd = {
             <a class="button button-primary" href={page.ctaHref} target="_blank" rel="noreferrer">
               {page.ctaLabel}
             </a>
-            <a class="button button-secondary" href={l("/download")}>
+            <a class="button button-secondary" href={l("/products/omni-code/download")}>
               {t.topic.downloadOmniCode}
             </a>
           </div>
@@ -119,7 +116,7 @@ const softwareJsonLd = {
           <a class="button button-primary" href="https://code.omnistreamai.com" target="_blank" rel="noreferrer">
             {t.topic.tryWebApp}
           </a>
-          <a class="button button-secondary" href={l("/download")}>
+          <a class="button button-secondary" href={l("/products/omni-code/download")}>
             {t.topic.downloadPage}
           </a>
         </div>
